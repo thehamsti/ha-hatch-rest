@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Hatch",
+        "description": "Use the email and password of your Hatch app account.",
+        "data": {
+          "email": "[%key:common::config_flow::data::email%]",
+          "password": "[%key:common::config_flow::data::password%]"
+        }
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "Hatch rejected the saved password for {email}. Enter the current one.",
+        "data": {
+          "password": "[%key:common::config_flow::data::password%]"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
+      "rate_limited": "Hatch is rate limiting sign-ins. Wait a few minutes and try again.",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]"
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode"
+      }
+    },
+    "switch": {
+      "clock_display": {
+        "name": "Clock display"
+      },
+      "toddler_lock": {
+        "name": "Toddler lock"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Hatch rejected the saved email and password."
+    },
+    "login_failed": {
+      "message": "Could not sign in to Hatch: {error}"
+    },
+    "refresh_failed": {
+      "message": "Could not request the Hatch device state: {error}"
+    },
+    "unknown_sound": {
+      "message": "Unknown sound: {sound}"
+    }
+  }
+}

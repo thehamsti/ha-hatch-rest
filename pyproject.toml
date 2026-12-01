@@ -1,0 +1,33 @@
+[project]
+name = "ha-hatch-rest"
+version = "0.1.0"
+requires-python = ">=3.14"
+
+[dependency-groups]
+test = [
+    "hatch-rest-api==1.45.0",
+    "homeassistant==2026.11.3",
+    "pytest-homeassistant==2026.11.3",
+    "pytest-cov",
+]
+lint = ["ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:respx --cov=custom_components/hatch_rest --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "BLE", "SIM", "RUF"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+combine-as-imports = true

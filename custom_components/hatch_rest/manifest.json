@@ -1,0 +1,13 @@
+{
+  "domain": "hatch_rest",
+  "name": "Hatch Rest",
+  "codeowners": ["@thehamsti"],
+  "config_flow": true,
+  "documentation": "https://github.com/thehamsti/ha-hatch-rest",
+  "integration_type": "hub",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/thehamsti/ha-hatch-rest/issues",
+  "loggers": ["hatch_rest_api"],
+  "requirements": ["hatch-rest-api==1.45.0"],
+  "version": "0.1.0"
+}

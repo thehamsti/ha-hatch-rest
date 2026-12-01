@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to Hatch",
+        "description": "Use the email and password of your Hatch app account.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate integration",
+        "description": "Hatch rejected the saved password for {email}. Enter the current one.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "rate_limited": "Hatch is rate limiting sign-ins. Wait a few minutes and try again.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "entity": {
+    "light": {
+      "light": {
+        "name": "Light"
+      }
+    },
+    "sensor": {
+      "mode": {
+        "name": "Mode"
+      }
+    },
+    "switch": {
+      "clock_display": {
+        "name": "Clock display"
+      },
+      "toddler_lock": {
+        "name": "Toddler lock"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Hatch rejected the saved email and password."
+    },
+    "login_failed": {
+      "message": "Could not sign in to Hatch: {error}"
+    },
+    "refresh_failed": {
+      "message": "Could not request the Hatch device state: {error}"
+    },
+    "unknown_sound": {
+      "message": "Unknown sound: {sound}"
+    }
+  }
+}
